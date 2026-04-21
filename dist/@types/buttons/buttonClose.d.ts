@@ -1,6 +1,6 @@
 export default class ButtonClose {
     /**
-     * Add close button with save for Mautic
+     * Add close button with save for Kewa
      */
     constructor(editor: any);
     editor: any;
@@ -13,7 +13,7 @@ export default class ButtonClose {
     /**
      * Get the close command based on the editor mode
      */
-    getCommand(): "mautic-editor-page-html-close" | "mautic-editor-email-html-close" | "mautic-editor-email-mjml-close";
+    getCommand(): "kewa-editor-page-html-close" | "kewa-editor-email-html-close" | "kewa-editor-email-mjml-close";
     /**
      * get the actual Command/Function to be executed on closing of the editor
      * @returns Function

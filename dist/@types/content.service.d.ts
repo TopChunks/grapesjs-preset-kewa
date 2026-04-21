@@ -32,7 +32,7 @@ export default class ContentService {
     static serializeDoctype(doctype: any): string;
     /**
      * Get the selected themes original or the users last saved
-     * content from the db. Loaded via Mautic PHP into the textarea.
+     * content from the db. Loaded via Kewa PHP into the textarea.
      * @returns HTMLDocument
      */
     static getOriginalContentHtml(): Document;

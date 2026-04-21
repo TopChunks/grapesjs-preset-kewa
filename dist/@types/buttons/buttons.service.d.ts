@@ -19,11 +19,11 @@ export default class ButtonService {
     static getInstanceId(form: any): string;
     /**
      * Get jQuery email form object
-     * Sent as a parameter to the Mautic functions
+     * Sent as a parameter to the Kewa functions
      *
      * @return object
      */
-    static getMauticForm(): any;
+    static getKewaForm(): any;
     /**
      * Check if the the entity ID is temporary (for new entities)
      *

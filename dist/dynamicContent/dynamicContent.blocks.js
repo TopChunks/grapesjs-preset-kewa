@@ -1,21 +1,18 @@
-function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
-
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
 export default class DynamicContentBlocks {
   constructor(editor, opts = {}) {
     _defineProperty(this, "editor", void 0);
-
     _defineProperty(this, "opts", void 0);
-
     _defineProperty(this, "blockManager", void 0);
-
     this.editor = editor;
     this.opts = opts;
     this.blockManager = this.editor.BlockManager;
   }
-
   addDynamicContentBlock() {
     this.blockManager.add('dynamic-content', {
-      label: Mautic.translate('grapesjsbuilder.dynamicContentBlockLabel'),
+      label: Kewa.translate('grapesjsbuilder.dynamicContentBlockLabel'),
       activate: true,
       select: true,
       media: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
@@ -28,5 +25,4 @@ export default class DynamicContentBlocks {
       }
     });
   }
-
 }

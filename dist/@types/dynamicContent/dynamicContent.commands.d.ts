@@ -45,7 +45,7 @@ export default class DynamicContentCommands {
     addDynamicContentEditor(editor: any, options: any): void;
     linkComponentToStoreItem(edtr: any, sender: any, options: any): void;
     /**
-     * Delete DynamicContent on Mautic side
+     * Delete DynamicContent on Kewa side
      *
      * @param component
      */

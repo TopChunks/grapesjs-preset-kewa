@@ -62,7 +62,7 @@ export default class DynamicContentService {
     linkComponentToStoreItem(component: any): number;
     /**
      * Get the content from the Html store and put the default content on the canvas.
-     * Creates a store item (filter) in Mautic Form if new.
+     * Creates a store item (filter) in Kewa Form if new.
      * Wires up the ids.
      * E.g. if they are initialized from a {token}
      *

@@ -12,7 +12,7 @@ export default class ButtonApplyCommand {
     static applyForm(editor: any, sender: any): void;
     /**
      * Send POST request for sending the form, get and handle response
-     * Use the global Mautic postForm function
+     * Use the global Kewa postForm function
      *
      * @param editor
      * @param sender
@@ -20,7 +20,7 @@ export default class ButtonApplyCommand {
     static postForm(editor: any, sender: any): void;
     /**
      * Get and handle response
-     * Use the global Mautic functions
+     * Use the global Kewa functions
      *
      * @param editor
      * @param sender
