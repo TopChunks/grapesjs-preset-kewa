@@ -13,7 +13,7 @@ export default class DynamicContentBlocks {
 
   addDynamicContentBlock() {
     this.blockManager.add('dynamic-content', {
-      label: Mautic.translate('grapesjsbuilder.dynamicContentBlockLabel'),
+      label: Kewa.translate('grapesjsbuilder.dynamicContentBlockLabel'),
       activate: true,
       select: true,
       media: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">

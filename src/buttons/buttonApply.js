@@ -20,7 +20,7 @@ export default class ButtonApply {
     const emailTypeSegment = 'list';
     const mode = ContentService.getMode(this.editor);
 
-    let title = Mautic.translate('grapesjsbuilder.panelsViewsButtonsApplyTitle');
+    let title = Kewa.translate('grapesjsbuilder.panelsViewsButtonsApplyTitle');
     let disable = false;
     let command = ButtonApply.getCommand();
 
@@ -31,7 +31,7 @@ export default class ButtonApply {
       if (emailType === emailTypeSegment) {
         const emailFormList = ButtonsService.getElementValue('emailform_lists');
         if (emailFormList.length === 0) {
-          title = Mautic.translate('grapesjsbuilder.panelsViewsButtonsApplyTitleError');
+          title = Kewa.translate('grapesjsbuilder.panelsViewsButtonsApplyTitleError');
           disable = true;
           command = '';
         }

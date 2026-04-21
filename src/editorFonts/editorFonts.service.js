@@ -37,7 +37,7 @@ export default class EditorFontsService {
   static updateFontList(editor, fontList, propertyType) {
     const canvasHead = editor.Canvas.getDocument().head;
 
-    mauticEditorFonts.forEach((item) => {
+    kewaEditorFonts.forEach((item) => {
       let key = 'name';
       if (propertyType === 'options') key = 'label';
 
@@ -66,7 +66,7 @@ export default class EditorFontsService {
     const headElem = htmlDoc.head;
     const headLinks = [...headElem.getElementsByTagName('link')];
 
-    mauticEditorFonts.forEach((item) => {
+    kewaEditorFonts.forEach((item) => {
       // Check which fonts are used
       if (item.url && htmlCode.indexOf(item.font) !== -1) {
         // Link fonts style, if they are not already linked

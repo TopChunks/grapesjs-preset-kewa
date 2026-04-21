@@ -17,12 +17,12 @@ export default class ButtonPreview {
    * Add the preview button
    */
   addButton() {
-    let title = Mautic.translate('grapesjsbuilder.buttons.buttonPreview.title');
+    let title = Kewa.translate('grapesjsbuilder.buttons.buttonPreview.title');
     let disable = false;
     let command = ButtonPreview.getCommand();
 
     if (ButtonsService.isNewEntity()) {
-      title = Mautic.translate('grapesjsbuilder.buttons.buttonPreview.titleDisabled');
+      title = Kewa.translate('grapesjsbuilder.buttons.buttonPreview.titleDisabled');
       disable = true;
       command = '';
     }

@@ -32,7 +32,7 @@ export default (editor, opts = {}) => {
         const { model } = this;
 
         // eslint-disable-next-line no-alert, no-restricted-globals
-        if (confirm(Mautic.translate('grapesjsbuilder.deleteAssetConfirmText'))) {
+        if (confirm(Kewa.translate('grapesjsbuilder.deleteAssetConfirmText'))) {
           model.collection.remove(model);
         }
       },

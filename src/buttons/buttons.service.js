@@ -54,11 +54,11 @@ export default class ButtonService {
 
   /**
    * Get jQuery email form object
-   * Sent as a parameter to the Mautic functions
+   * Sent as a parameter to the Kewa functions
    *
    * @return object
    */
-  static getMauticForm() {
+  static getKewaForm() {
     return mQuery('form[name=emailform]').length
       ? mQuery('form[name=emailform]')
       : mQuery('form[name=page]');
@@ -70,7 +70,7 @@ export default class ButtonService {
    * @return array|null
    */
   static isNewEntity() {
-    return Mautic.isNewEntity('#page_sessionId, #emailform_sessionId');
+    return Kewa.isNewEntity('#page_sessionId, #emailform_sessionId');
   }
 
   /**

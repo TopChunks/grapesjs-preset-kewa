@@ -16,9 +16,9 @@ export default class DynamicContentEvents {
   // local listener. see create-new-dynamic-content-store-item
   onComponentRemove() {
     this.editor.on('component:remove', (component) => {
-      // Delete dynamic-content on Mautic side
+      // Delete dynamic-content on Kewa side
       if (component === this.editor.getSelected() && component.get('type') === 'dynamic-content') {
-        this.editor.runCommand('preset-mautic:dynamic-content-delete-store-item', { component });
+        this.editor.runCommand('preset-kewa:dynamic-content-delete-store-item', { component });
       }
     });
   }

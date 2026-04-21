@@ -38,16 +38,16 @@ export default class DynamicContentCommands {
     // otherwise the listeners are compounded and we get multiple CKEditors 
     // for 1 textarea
     if (
-      Mautic.internalDynamicContentItemCreateListeners &&
-      Mautic.internalDynamicContentItemCreateListeners.length
+      Kewa.internalDynamicContentItemCreateListeners &&
+      Kewa.internalDynamicContentItemCreateListeners.length
     ) {
-      Mautic.internalDynamicContentItemCreateListeners = [];
+      Kewa.internalDynamicContentItemCreateListeners = [];
     }
     if (
-      Mautic.internalDynamicContentFilterCreateListeners &&
-      Mautic.internalDynamicContentFilterCreateListeners.length
+      Kewa.internalDynamicContentFilterCreateListeners &&
+      Kewa.internalDynamicContentFilterCreateListeners.length
     ) {
-      Mautic.internalDynamicContentFilterCreateListeners = [];
+      Kewa.internalDynamicContentFilterCreateListeners = [];
     }
 
     this.dcService.updateDcStoreItem();
@@ -116,7 +116,7 @@ export default class DynamicContentCommands {
 
     this.addDynamicContentEditor(editor, options);
 
-    const title = Mautic.translate('grapesjsbuilder.dynamicContentBlockLabel');
+    const title = Kewa.translate('grapesjsbuilder.dynamicContentBlockLabel');
     const modal = editor.Modal;
     modal.setTitle(title);
 
@@ -124,19 +124,19 @@ export default class DynamicContentCommands {
     modal.open();
 
     // Set up dynamic content editors if present
-    Mautic.setDynamicContentEditors(Mautic.getBuilderContainer());
+    Kewa.setDynamicContentEditors(Kewa.getBuilderContainer());
 
     // When a new Dynamic Content filter (tab) is added, we want to turn the editor into CKEditor.
-    Mautic.dynamicContentAddNewFilterListener((textarea) => {
-      Mautic.ConvertFieldToCkeditor(textarea, {});
+    Kewa.dynamicContentAddNewFilterListener((textarea) => {
+      Kewa.ConvertFieldToCkeditor(textarea, {});
     });
 
     // When a new Dynamic Content item (slot) is added, we want to turn the editor into CKEditor.
-    Mautic.dynamicContentAddNewItemListener((textarea) => {
-      Mautic.ConvertFieldToCkeditor(textarea, {});
+    Kewa.dynamicContentAddNewItemListener((textarea) => {
+      Kewa.ConvertFieldToCkeditor(textarea, {});
     });
 
-    modal.onceClose(() => editor.stopCommand('preset-mautic:dynamic-content-open'));
+    modal.onceClose(() => editor.stopCommand('preset-kewa:dynamic-content-open'));
   }
 
   /**
@@ -194,7 +194,7 @@ export default class DynamicContentCommands {
   }
 
   /**
-   * Delete DynamicContent on Mautic side
+   * Delete DynamicContent on Kewa side
    *
    * @param component
    */

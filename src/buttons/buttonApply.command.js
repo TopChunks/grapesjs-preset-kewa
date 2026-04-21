@@ -7,7 +7,7 @@ export default class ButtonApplyCommand {
   /**
    * The command name
    */
-  static name = 'preset-mautic:apply-form';
+  static name = 'preset-kewa:apply-form';
 
   /**
    * Command saves the email into Database
@@ -16,7 +16,7 @@ export default class ButtonApplyCommand {
    * @param sender
    */
   static applyForm(editor, sender) {
-    editor.runCommand('preset-mautic:dynamic-content-components-to-tokens');
+    editor.runCommand('preset-kewa:dynamic-content-components-to-tokens');
 
     if (ContentService.isMjmlMode(editor)) {
       const htmlCode = MjmlService.getEditorHtmlContent(editor);
@@ -37,50 +37,50 @@ export default class ButtonApplyCommand {
 
   /**
    * Send POST request for sending the form, get and handle response
-   * Use the global Mautic postForm function
+   * Use the global Kewa postForm function
    *
    * @param editor
    * @param sender
    */
   static postForm(editor, sender) {
-    const mauticForm = ButtonsService.getMauticForm();
+    const kewaForm = ButtonsService.getKewaForm();
 
     sender.set('className', 'fa fa-spinner fa-spin');
 
     ButtonApplyCommand.setDefaultValues(editor);
 
-    Mautic.inBuilderSubmissionOn(mauticForm);
-    Mautic.postForm(mauticForm, ButtonApplyCommand.postFormResponse.bind(this, editor, sender));
-    Mautic.inBuilderSubmissionOff();
+    Kewa.inBuilderSubmissionOn(kewaForm);
+    Kewa.postForm(kewaForm, ButtonApplyCommand.postFormResponse.bind(this, editor, sender));
+    Kewa.inBuilderSubmissionOff();
   }
 
   /**
    * Get and handle response
-   * Use the global Mautic functions
+   * Use the global Kewa functions
    *
    * @param editor
    * @param sender
    * @param response
    */
   static postFormResponse(editor, sender, response) {
-    const mauticForm = ButtonsService.getMauticForm();
+    const kewaForm = ButtonsService.getKewaForm();
 
     if (response.validationError !== null) {
-      const title = Mautic.translate('grapesjsbuilder.panelsViewsCommandModalTitleError');
+      const title = Kewa.translate('grapesjsbuilder.panelsViewsCommandModalTitleError');
       ButtonApplyCommand.showModal(editor, title, response.validationError);
     } else {
       if (response.route) {
         // update URL in address bar
-        MauticVars.manualStateChange = false;
-        history.pushState(null, 'Mautic', response.route);
+        KewaVars.manualStateChange = false;
+        history.pushState(null, 'Kewa', response.route);
 
         // update Title
-        Mautic.generatePageTitle(response.route);
+        Kewa.generatePageTitle(response.route);
       }
 
       // update form action
-      if (mauticForm[0].baseURI !== mauticForm[0].action) {
-        mauticForm[0].action = mauticForm[0].baseURI;
+      if (kewaForm[0].baseURI !== kewaForm[0].action) {
+        kewaForm[0].action = kewaForm[0].baseURI;
       }
     }
 

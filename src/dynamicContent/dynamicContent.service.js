@@ -91,7 +91,7 @@ export default class DynamicContentService {
 
   /**
    * Get the content from the Html store and put the default content on the canvas.
-   * Creates a store item (filter) in Mautic Form if new.
+   * Creates a store item (filter) in Kewa Form if new.
    * Wires up the ids.
    * E.g. if they are initialized from a {token}
    *
@@ -117,9 +117,9 @@ export default class DynamicContentService {
    */
   updateDcStoreItem() {
     // For the editing inside grapesjs the dynamcicontent popup is moved to the "grapesjs dom"
-    // so it has to be moved back to the Mautic email form for saving.
+    // so it has to be moved back to the Kewa email form for saving.
     const modalContent = mQuery('#dynamic-content-popup');
-    // On modal close -> move editor within Mautic
+    // On modal close -> move editor within Kewa
     if (!modalContent) {
       throw new Error('DC: No dynamic content popup found');
     }
@@ -182,7 +182,7 @@ export default class DynamicContentService {
    * @param {string}
    */
   createNewStoreItem(component) {
-    const storeItemIdentifier = Mautic.createNewDynamicContentItem(mQuery);
+    const storeItemIdentifier = Kewa.createNewDynamicContentItem(mQuery);
     const decId = DynamicContentService.getDecId(storeItemIdentifier);
     component.addAttributes({
       'data-param-dec-id': decId,

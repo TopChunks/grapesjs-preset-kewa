@@ -19,13 +19,13 @@ export default class ContentService {
 
     if (
       !cfg.pluginsOpts ||
-      !cfg.pluginsOpts.grapesjsmautic ||
-      !cfg.pluginsOpts.grapesjsmautic.mode
+      !cfg.pluginsOpts.grapesjskewa ||
+      !cfg.pluginsOpts.grapesjskewa.mode
     ) {
-      throw new Error('Wrong Mautic Grapesjs mode');
+      throw new Error('Wrong Kewa Grapesjs mode');
     }
 
-    return cfg.pluginsOpts.grapesjsmautic.mode;
+    return cfg.pluginsOpts.grapesjskewa.mode;
   }
 
   /**
@@ -47,7 +47,7 @@ export default class ContentService {
      * Sanitize the content. This updates the originalContent variable directly
      * (as it's passed by reference), so we don't need to re-assign anything here
      */
-    Mautic.sanitizeHtmlBeforeSave(mQuery(originalContent));
+    Kewa.sanitizeHtmlBeforeSave(mQuery(originalContent));
 
     // FIX for issue #14409: Extract body content from editor HTML to prevent head duplication
     // editor.getHtml() may return complete HTML document (with head/body) after code edit mode
@@ -121,7 +121,7 @@ export default class ContentService {
 
   /**
    * Get the selected themes original or the users last saved
-   * content from the db. Loaded via Mautic PHP into the textarea.
+   * content from the db. Loaded via Kewa PHP into the textarea.
    * @returns HTMLDocument
    */
   static getOriginalContentHtml() {

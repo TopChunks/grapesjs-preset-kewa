@@ -4,8 +4,8 @@ import DynamicContentService from './dynamicContent.service';
 const DC_TYPE = 'dynamic-content';
 const DC_SLOT = 'dynamicContent';
 const TOOLBAR_ID = 'toolbar-dynamic-content';
-const OPEN_COMMAND = 'preset-mautic:dynamic-content-open';
-const LINK_COMMAND = 'preset-mautic:link-component-to-store-item';
+const OPEN_COMMAND = 'preset-kewa:dynamic-content-open';
+const LINK_COMMAND = 'preset-kewa:link-component-to-store-item';
 
 function isDynamicContentComponent(el) {
   if (typeof el.getAttribute !== 'undefined' && el.getAttribute('data-slot') === DC_SLOT) {

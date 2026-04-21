@@ -11,7 +11,7 @@ export default class ButtonClose {
   command;
 
   /**
-   * Add close button with save for Mautic
+   * Add close button with save for Kewa
    */
   constructor(editor) {
     if (!editor) {
@@ -45,13 +45,13 @@ export default class ButtonClose {
     const mode = ContentService.getMode(this.editor);
 
     if (mode === ContentService.modePageHtml) {
-      return 'mautic-editor-page-html-close';
+      return 'kewa-editor-page-html-close';
     }
     if (mode === ContentService.modeEmailHtml) {
-      return 'mautic-editor-email-html-close';
+      return 'kewa-editor-email-html-close';
     }
     if (mode === ContentService.modeEmailMjml) {
-      return 'mautic-editor-email-mjml-close';
+      return 'kewa-editor-email-mjml-close';
     }
     throw new Error(`no valid builder mode: ${mode}`);
   }
@@ -61,13 +61,13 @@ export default class ButtonClose {
    * @returns Function
    */
   getCallback() {
-    if (this.command === 'mautic-editor-page-html-close') {
+    if (this.command === 'kewa-editor-page-html-close') {
       return ButtonCloseCommands.closeEditorPageHtml;
     }
-    if (this.command === 'mautic-editor-email-html-close') {
+    if (this.command === 'kewa-editor-email-html-close') {
       return ButtonCloseCommands.closeEditorEmailHtml;
     }
-    if (this.command === 'mautic-editor-email-mjml-close') {
+    if (this.command === 'kewa-editor-email-mjml-close') {
       return ButtonCloseCommands.closeEditorEmailMjml;
     }
     throw new Error(`no valid command: ${this.command}`);

@@ -22,8 +22,8 @@ export default class ButtonBlock {
                       }           
                     </style>`;
     this.blockManager.add('button', {
-      label: Mautic.translate('grapesjsbuilder.buttonBlockLabel'),
-      category: Mautic.translate('grapesjsbuilder.categoryBlockLabel'),
+      label: Kewa.translate('grapesjsbuilder.buttonBlockLabel'),
+      category: Kewa.translate('grapesjsbuilder.categoryBlockLabel'),
       attributes: {
         class: 'gjs-fonts gjs-f-button',
       },

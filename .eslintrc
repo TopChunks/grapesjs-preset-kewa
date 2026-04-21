@@ -13,10 +13,10 @@
     "mQuery": true,
     // "grapesjs": true,
     "Mousetrap": true,
-    "Mautic": true,
-    "mauticAjaxCsrf": true,
-    "MauticVars": true,
-    "mauticBaseUrl": false,
-    "mauticEditorFonts": true
+    "Kewa": true,
+    "kewaAjaxCsrf": true,
+    "kewaVars": true,
+    "kewaBaseUrl": false,
+    "kewaEditorFonts": true
   }
 }

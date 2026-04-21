@@ -1,11 +1,11 @@
 {
-  "name": "grapesjs-preset-mautic",
+  "name": "grapesjs-preset-kewa",
   "version": "1.0.3",
-  "description": "Grapesjs Preset Mautic maintained by aivie.ch",
+  "description": "Grapesjs Preset Kewa maintained by aivie.ch",
   "main": "dist/index.js",
   "repository": {
     "type": "git",
-    "url": "https://github.com/adiux/grapesjs-preset-mautic.git"
+    "url": "https://github.com/TopChunks/grapesjs-preset-kewa.git"
   },
   "scripts": {
     "start": "grapesjs-cli serve",
@@ -47,7 +47,7 @@
       "plugin:prettier/recommended"
     ],
     "ignorePatterns": [
-      "src/api/mautic"
+      "src/api/kewa"
     ],
     "parser": "babel-eslint",
     "plugins": [

@@ -8,11 +8,11 @@ export default class ButtonCloseCommands {
       throw new Error('no page-html editor');
     }
 
-    editor.runCommand('preset-mautic:dynamic-content-components-to-tokens');
+    editor.runCommand('preset-kewa:dynamic-content-components-to-tokens');
     const htmlDocument = ContentService.getCanvasAsHtmlDocument(editor);
     let htmlString = ContentService.serializeHtmlDocument(htmlDocument);
 
-    if (mauticEditorFonts) {
+    if (kewaEditorFonts) {
       htmlString = EditorFontsService.addFontLinksToHtml(htmlString);
     }
 
@@ -25,12 +25,12 @@ export default class ButtonCloseCommands {
       throw new Error('No email-HTML editor');
     }
 
-    editor.runCommand('preset-mautic:dynamic-content-components-to-tokens'); // Getting HTML with CSS inline (only available for "grapesjs-preset-newsletter"):
+    editor.runCommand('preset-kewa:dynamic-content-components-to-tokens'); // Getting HTML with CSS inline (only available for "grapesjs-preset-newsletter"):
 
     // Getting HTML with CSS inline (only available for "grapesjs-preset-newsletter"):
     let html = ContentService.getEditorHtmlContent(editor);
 
-    if (mauticEditorFonts) {
+    if (kewaEditorFonts) {
       html = EditorFontsService.addFontLinksToHtml(html);
     }
 
@@ -43,7 +43,7 @@ export default class ButtonCloseCommands {
       throw new Error('No email-MJML editor');
     }
 
-    editor.runCommand('preset-mautic:dynamic-content-components-to-tokens');
+    editor.runCommand('preset-kewa:dynamic-content-components-to-tokens');
     let htmlCode = MjmlService.getEditorHtmlContent(editor);
     const mjmlCode = MjmlService.getEditorMjmlContent(editor); // Update textarea for save
 
@@ -51,7 +51,7 @@ export default class ButtonCloseCommands {
       throw new Error('Could not generate html from MJML');
     }
 
-    if (mauticEditorFonts) {
+    if (kewaEditorFonts) {
       htmlCode = EditorFontsService.addFontLinksToHtml(htmlCode);
     }
 

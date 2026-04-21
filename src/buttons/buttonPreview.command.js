@@ -5,7 +5,7 @@ export default class ButtonPreviewCommand {
   /**
    * The command name
    */
-  static name = 'preset-mautic:preview-form';
+  static name = 'preset-kewa:preview-form';
 
   /**
    * Email preview command
@@ -27,7 +27,7 @@ export default class ButtonPreviewCommand {
    */
   static openPreview(editor, emailId) {
     const mode = ContentService.getMode(editor);
-    const url = `${window.location.origin}${mauticBaseUrl}${mode.split('-')[0]}/preview/${emailId}`;
+    const url = `${window.location.origin}${kewaBaseUrl}${mode.split('-')[0]}/preview/${emailId}`;
 
     window.open(url, '_blank');
   }

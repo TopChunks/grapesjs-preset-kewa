@@ -5,27 +5,27 @@ export default (editor) => {
 
   // Launch Dynamic Content popup: new or edit
   // Once the command is active, it has to be stopped before it can be run again.
-  editor.Commands.add('preset-mautic:dynamic-content-open', {
+  editor.Commands.add('preset-kewa:dynamic-content-open', {
     run: (edtr, sender, options = {}) => {
       dynamicContentCmd.showDynamicContentPopup(edtr, sender, options);
     },
     stop: () => dynamicContentCmd.stopDynamicContentPopup(),
   });
   // Component to {token}
-  editor.Commands.add('preset-mautic:dynamic-content-components-to-tokens', {
+  editor.Commands.add('preset-kewa:dynamic-content-components-to-tokens', {
     run: (edtr) => dynamicContentCmd.convertDynamicContentComponentsToTokens(edtr),
   });
   // Link store to Compoennt
-  editor.Commands.add('preset-mautic:link-component-to-store-item', {
+  editor.Commands.add('preset-kewa:link-component-to-store-item', {
     run: (edtr, sender, options) =>
       dynamicContentCmd.linkComponentToStoreItem(edtr, sender, options),
   });
   // Fill the Component with values.
-  editor.Commands.add('preset-mautic:update-dc-components-from-dc-store', {
+  editor.Commands.add('preset-kewa:update-dc-components-from-dc-store', {
     run: () => dynamicContentCmd.updateComponentsFromDcStore(),
   });
   // Delete store item
-  editor.Commands.add('preset-mautic:dynamic-content-delete-store-item', {
+  editor.Commands.add('preset-kewa:dynamic-content-delete-store-item', {
     run: (edtr, sender, options) =>
       dynamicContentCmd.deleteDynamicContentStoreItem(edtr, sender, options),
   });
